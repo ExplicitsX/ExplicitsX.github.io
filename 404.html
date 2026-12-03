@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found</title>
+<script>
+(function () {
+  var base = '/t-97f47847fd25/app';
+  var path = location.pathname;
+  if (path === base || path.indexOf(base + '/') === 0) {
+    try { sessionStorage.setItem('kilolane:spa-redirect', path + location.search + location.hash); } catch (e) {}
+    location.replace(base + '/' + location.search + location.hash);
+  }
+})();
+</script>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0B1530; color: #F4F7FB; margin: 2rem; }
+  a { color: #3B7BFF; }
+</style>
+</head>
+<body>
+  <p>Page not found.</p>
+  <p><a href="/t-97f47847fd25/">Back to the Kilolane preview</a></p>
+</body>
+</html>
