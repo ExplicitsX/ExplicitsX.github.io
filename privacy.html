@@ -8,21 +8,94 @@
   body { margin: 0; background: #f4f7fb; color: #0b1530; font-family: system-ui, sans-serif; }
   main { max-width: 40rem; margin: 0 auto; padding: 32px 16px 64px; }
   h1 { font-size: 1.5rem; font-weight: 650; line-height: 1.3; margin: 0 0 8px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+  h3 { font-size: 1rem; margin: 20px 0 8px; }
   .draft { margin: 0 0 20px; font-weight: 650; }
-  p { margin: 0 0 16px; line-height: 1.5; }
+  p, li { line-height: 1.5; }
+  p { margin: 0 0 16px; }
+  ul { margin: 0 0 16px; padding-left: 1.2rem; }
+  li { margin: 0 0 8px; }
   a { color: #1e4fd8; }
+  code { font-family: ui-monospace, monospace; font-size: 0.95em; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Privacy Policy (draft)</h1>
   <p class="draft">Draft, pending legal review</p>
-  <p>The map and trips work without an account.</p>
-  <p>Favorites, cars, and settings are stored on the phone only.</p>
-  <p>Location is used on the device to center the map and is not sent to us.</p>
-  <p>Map tiles load from OpenFreeMap and OpenStreetMap. Station data comes from the US Department of Energy public feed.</p>
-  <p>We do not sell data. There are no ads and no tracking.</p>
-  <p>Contact: [contact email]</p>
+  <h1>Kilolane Privacy Policy (Draft)</h1>
+  <p><strong>Publisher:</strong> Kevin Vasquez, publishing as ExplicitsX (an LLC is planned; no company exists yet)<br>
+  <strong>Product:</strong> Kilolane (iOS and Android app, and the private web preview)</p>
+  <p>This draft describes how the current Kilolane preview is built to handle information. It is not legal advice and is not a final policy.</p>
+
+  <h2>1. No account required</h2>
+  <p>You can use Kilolane without creating an account, signing in, or giving us an email address or password.</p>
+  <p>The preview ships in a local, on-device mode. A backend client library is in the project, but it stays off unless project keys are configured. Check-ins, favorites, and problem reports are not uploaded in this mode.</p>
+
+  <h2>2. Information we do not collect</h2>
+  <p>Kilolane does not collect a vehicle identification number (VIN), license plate, payment card number, PIN, or account balance.</p>
+
+  <h2>3. Information that stays on your phone</h2>
+  <p>These items are stored on the device (currently in on-device storage) and are not sent to the publisher or to a Kilolane server in the current preview:</p>
+  <ul>
+    <li>Favorites</li>
+    <li>Recents (recently viewed stations)</li>
+    <li>Map filters (for example plug, network, or access preferences)</li>
+    <li>Planned or saved trips, and trip counts</li>
+    <li>“Report a problem” notes and reasons (confirmation copy tells you the report is saved on your phone and is not sent to the station owner)</li>
+    <li>Trip origin and destination lookup, which uses a built-in list of places (Los Angeles area and California presets) and does not call an external address or geocoding service</li>
+    <li>Ask (the in-app Q&amp;A helper), which runs fully on the device and makes no network calls</li>
+    <li>Your car choice in My car (model year, make and model, picked from a built-in list), your car's generic body style and paint, and the starting battery % and reserve you type into “Plan my charging stops”. The car choice is saved as a list entry only; we never ask for a VIN or license plate, and it is not uploaded</li>
+  </ul>
+  <p>You can clear on-device items from Settings (“Clear my data”). That path currently clears check-ins, planned-trip counts, network ticks, and nickname.</p>
+
+  <h2>4. Location</h2>
+  <p>If you allow location permission, Kilolane uses your location on the device to show nearby stations, a “you are here” point on the map, and related on-device features (for example a moving-vehicle pause). Location is not sold.</p>
+  <p>If you decline location permission, the app falls back to a built-in default area (Downtown Los Angeles) so the map still works.</p>
+
+  <h2>5. Outside network calls</h2>
+  <p>The product is designed around two functional calls that leave the device (station data and lot layouts). Trip address lookup is on-device and is not an outside call.</p>
+
+  <h3>5.1 Station data — U.S. Department of Energy, Alternative Fuels Data Center (NREL / NLR)</h3>
+  <p>To load or refresh the public station list, the app can call the DOE Alternative Fuels Data Center API (hosted by NREL, with an NLR fallback host). The request includes a search latitude and longitude, a search radius, a result limit, fuel type, and access filter. If you have granted location permission, that search coordinate may be your current location (or a nearby, less frequently updated search center). If not, it is the default area.</p>
+  <p>The app does not send your name, VIN, plate, favorites, reports, or trip notes in this request.</p>
+  <p>Trip origin and destination names are resolved on the device from a built-in places list.</p>
+  <p><strong>Planning a trip.</strong> When you plan a trip, the app sends the trip's route line to the same AFDC "nearby route" API to find fast chargers along it. That request contains the route's start, destination and points along the straight line between them, a search distance, and fuel and charger-level filters. It does not include your car, battery level, name, VIN, plate or any account (the app has none). The API key is sent in a request header. Saved trips and the chargers found for them are stored only on your phone, and Delete my data removes them.</p>
+
+  <h3>5.2 Lot layouts — OpenStreetMap Overpass</h3>
+  <p>When you open a station lot layout, the app may query OpenStreetMap Overpass servers. That request is built from the <strong>station’s</strong> coordinates only (the listed location of the charger), not from a continuous stream of your live location. The response is used to place chargers, footprints, and aisles. Attribution: © OpenStreetMap contributors (ODbL).</p>
+  <p><strong>Food and restrooms near a charger.</strong> On a station page, if you tap "Show food and restrooms nearby", the app asks the same Overpass servers for restaurants, cafes, fast food and public restrooms within about 400 m of the <strong>station's</strong> coordinates. Your own location is not sent, and nothing is requested until you tap. Place names are shown as plain text with approximate walking distances, and the answer is saved on your phone for up to 7 days (Delete my data removes it). OpenStreetMap is volunteer-edited, so places can be missing or out of date. Attribution: © OpenStreetMap contributors (ODbL).</p>
+
+  <h3>5.3 Vehicle data is built into the app (no outside call)</h3>
+  <p>The car list used by My car and “Plan my charging stops” (model year, make, model, EPA range, energy use, battery size, charge port and fast-charge speed) is built into the app from two public sources: U.S. EPA FuelEconomy.gov (U.S. government data, public domain) and EV Compare (CC0). Searching the list and planning stops happen on the phone. The app makes no network call to look up a car, and your car choice stays on the phone. Planning stops along a route uses the same station data request described in 5.1; your car choice is not sent with it. Range, arrival battery % and charge times are estimates.</p>
+
+  <h3>Other technical calls</h3>
+  <p>These are not the three core product lookups above, but they do leave the device:</p>
+  <ul>
+    <li><strong>Map tiles and style.</strong> The app and the web preview load map tiles from OpenFreeMap (<a href="https://openfreemap.org/tos/">https://openfreemap.org/tos/</a>). If OpenFreeMap cannot be reached, the map falls back to VersaTiles (<a href="https://docs.versatiles.org/guides/use_tiles_versatiles_org.html">https://docs.versatiles.org/guides/use_tiles_versatiles_org.html</a>). Hills (terrain elevation) also load from VersaTiles' elevation tiles, credited as © Mapterhorn. On native platforms, tile requests send a Kilolane User-Agent where the HTTP stack allows it.</li>
+    <li><strong>App updates.</strong> The installed app uses Expo Updates to check for a JavaScript update.</li>
+    <li><strong>Directions (user-initiated).</strong> If you tap Navigate, your device can open Google Maps, Apple Maps, or optionally Waze with the station destination.</li>
+    <li><strong>No ads or tracking SDKs.</strong> A review of the app’s current production dependencies found no advertising, crash-analytics, or marketing-attribution SDKs (for example no AdMob, Firebase Analytics, Sentry, Amplitude, AppsFlyer, Adjust, Mixpanel, or similar).</li>
+  </ul>
+  <p>The camera may be used on the device for features such as “Point your phone.” The app is not built to record, store, or upload a camera stream.</p>
+
+  <h2>6. How we use information, and what we do not do</h2>
+  <p>On-device data is used to run the features you asked for (remembering filters, showing favorites, planning a trip, saving a problem report on the phone).</p>
+  <p>We do not sell your personal information, and the current preview does not show ads.</p>
+
+  <h2>7. California privacy rights (CCPA / CPRA)</h2>
+  <p>If you are a California resident, you may have the right to:</p>
+  <ul>
+    <li>Know what personal information is collected, used, disclosed, or sold</li>
+    <li>Request deletion of personal information</li>
+    <li>Correct inaccurate personal information</li>
+    <li>Opt out of the sale or sharing of personal information</li>
+    <li>Limit the use of sensitive personal information, where applicable</li>
+    <li>Not be discriminated against for exercising these rights</li>
+  </ul>
+  <p>In the current on-device preview, much of this data never leaves the phone. Clearing data in Settings deletes the on-device items that control supports. A server-side deletion path is planned only if a backend is turned on.</p>
+
+  <h2>10. Contact</h2>
+  <p>Kevin Vasquez (ExplicitsX)</p>
   <p><a href="/">Public EV chargers, one map</a></p>
 </main>
 </body>
